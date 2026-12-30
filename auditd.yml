@@ -1,0 +1,15 @@
+- name: Configure auditd
+  hosts: all
+  become: true
+  tasks:
+    - name: Install auditd
+      ansible.builtin.apt:
+        name: auditd
+        state: present
+        update_cache: true
+
+    - name: Make sure auditd is running and starts on boot
+      ansible.builtin.service:
+        name: auditd
+        state: started
+        enabled: true

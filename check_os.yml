@@ -1,0 +1,14 @@
+- name: Report OS Version
+  hosts: all
+  tasks:
+    - name: Show OS info
+      ansible.builtin.debug:
+        msg: "{{ ansible_distribution }} {{ ansible_distribution_version }}"
+    - name: Check root SSH login
+      ansible.builtin.command: grep -i PermitRootLogin /etc/ssh/sshd_config
+      register: root_login
+      changed_when: false
+
+    - name: Show root login setting
+      ansible.builtin.debug:
+        var: root_login.stdout_lines
